@@ -1,0 +1,14 @@
+{
+  "name": "campusconnect-pec-backend",
+  "version": "1.0.0",
+  "description": "CampusConnect PEC Chandigarh — Express REST API with persistent JSON database, strict RBAC (Creator/Teacher/CR/Student), poster upload, and Firebase production pack.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

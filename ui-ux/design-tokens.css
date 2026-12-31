@@ -1,0 +1,83 @@
+/* ==========================================================================
+   CampusConnect · PEC Chandigarh — UI/UX Design Tokens
+   Theme: Interconvertible Light (White) & Dark (Royal Blue)
+   Accent Policy: Orange replaces Green across all success/verified states
+   Copy into: frontend/src/styles/design-tokens.css
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent — Orange replaces all green accents */
+  --cc-orange-50: #fff7ed;
+  --cc-orange-100: #ffedd5;
+  --cc-orange-200: #fed7aa;
+  --cc-orange-400: #fb923c;
+  --cc-orange-500: #f97316;
+  --cc-orange-600: #ea580c;
+  --cc-orange-700: #c2410c;
+
+  /* Royal Blue Brand Scale */
+  --cc-royal-950: #061235;
+  --cc-royal-900: #0a1c4e;
+  --cc-royal-850: #0e2460;
+  --cc-royal-800: #132e78;
+  --cc-royal-700: #1b3f9e;
+  --cc-royal-600: #2552c7;
+  --cc-royal-500: #3b6de8;
+  --cc-royal-200: #c7d6fa;
+  --cc-royal-100: #e3ebfd;
+  --cc-royal-50: #f2f5fe;
+
+  /* Semantic Status Colors (NO green) */
+  --cc-status-verified: #f97316;
+  --cc-status-warning: #d97706;
+  --cc-status-danger: #e11d48;
+  --cc-status-info: #2563eb;
+
+  /* LIGHT MODE (Default White) */
+  --cc-bg: #ffffff;
+  --cc-bg-subtle: #f5f7fc;
+  --cc-surface: #ffffff;
+  --cc-surface-elevated: #f8faff;
+  --cc-surface-hover: #edf2fc;
+  --cc-border: #d8e2f3;
+  --cc-border-strong: #b6c8e8;
+  --cc-text: #0b1d51;
+  --cc-text-secondary: #3b4f7d;
+  --cc-text-muted: #64759d;
+  --cc-nav-bg: rgba(255, 255, 255, 0.88);
+  --cc-accent: #ea580c;
+  --cc-accent-soft: #fff7ed;
+  --cc-accent-border: #fdba74;
+  --cc-shadow-card: 0 8px 30px -12px rgba(11, 29, 81, 0.12);
+  --cc-shadow-glow: 0 12px 32px -10px rgba(249, 115, 22, 0.28);
+
+  /* Typography */
+  --cc-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --cc-font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Radii */
+  --cc-radius-sm: 10px;
+  --cc-radius-md: 16px;
+  --cc-radius-lg: 24px;
+  --cc-radius-full: 9999px;
+}
+
+.dark {
+  /* DARK MODE (Royal Blue Background) */
+  --cc-bg: #0a1c4e;
+  --cc-bg-subtle: #0e2460;
+  --cc-surface: #112a6e;
+  --cc-surface-elevated: #163587;
+  --cc-surface-hover: #1d42a3;
+  --cc-border: rgba(147, 178, 255, 0.22);
+  --cc-border-strong: rgba(147, 178, 255, 0.38);
+  --cc-text: #f8faff;
+  --cc-text-secondary: #cbdafc;
+  --cc-text-muted: #93b0ef;
+  --cc-nav-bg: rgba(10, 28, 78, 0.88);
+  --cc-accent: #fb923c;
+  --cc-accent-soft: rgba(249, 115, 22, 0.16);
+  --cc-accent-border: rgba(251, 146, 60, 0.45);
+  --cc-shadow-card: 0 14px 40px -16px rgba(4, 10, 32, 0.65);
+  --cc-shadow-glow: 0 12px 32px -10px rgba(249, 115, 22, 0.38);
+}

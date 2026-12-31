@@ -1,0 +1,77 @@
+rules_version = '2';
+
+// CampusConnect · PEC Chandigarh — Firestore Security Rules
+// Mirrors exact RBAC policy:
+//   1. Unlimited admins (Creator + Teachers + Branch CRs)
+//   2. Student IDs (containing branch codes) CANNOT write unless listed in /crAccess/{email}
+//   3. ONLY Creator and Teachers can grant/revoke CR access
+//   4. ONLY Creator can grant/revoke Teacher access
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email.matches('.*@pec\\.edu\\.in$');
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isCreator() {
+      return isSignedIn() && userDoc().role == 'creator';
+    }
+
+    function isTeacher() {
+      return isSignedIn() && userDoc().role == 'teacher';
+    }
+
+    function isAuthorizedCR() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/crAccess/$(request.auth.token.email));
+    }
+
+    function isAdmin() {
+      return isCreator() || isTeacher() || isAuthorizedCR();
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == 'student'; // Students cannot self-assign admin!
+      allow update: if isSignedIn() && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role; // Prevent role escalation
+      allow update: if isCreator();
+    }
+
+    // CR Access Allowlist (unlimited CRs across all branches)
+    match /crAccess/{email} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isCreator() || isTeacher();
+    }
+
+    // Announcements (Verified Creator, Teacher, or CR only)
+    match /announcements/{annId} {
+      allow read: if true;
+      allow create: if isAdmin();
+      allow update, delete: if isCreator() || isTeacher()
+        || (isAuthorizedCR() && resource.data.authorId == request.auth.uid);
+    }
+
+    // Class Schedules / Timetables
+    match /schedules/{slotId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Smart Notifications
+    match /notifications/{notifId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin();
+      allow update: if isSignedIn(); // Mark read
+      allow delete: if isCreator() || isTeacher();
+    }
+  }
+}
